@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Launch Replay · Tech Demos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2c5 5 6 11 5 18h-10C10 13 11 7 16 2z' fill='%23ff8a3d'/><circle cx='16' cy='12' r='2.5' fill='%230a1024'/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="stage">
+    <canvas id="scene" aria-label="Animated rocket launch"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>LAUNCH REPLAY</h1>
+          <p class="sub">Orbital mission simulation</p>
+        </div>
+      </div>
+      <div class="mission-clock" id="missionClock">T&minus;00:00:10</div>
+      <div class="status" id="statusPill"><span class="dot"></span><span id="statusText">HOLD</span></div>
+    </header>
+
+    <section class="telemetry" aria-label="Telemetry">
+      <div class="panel-title">TELEMETRY</div>
+      <div class="tele-row">
+        <div class="tele-item"><span class="label">Mission time</span><span class="value mono" id="teleTime">T&minus;00:00:10</span></div>
+      </div>
+      <div class="tele-grid">
+        <div class="tele-item"><span class="label">Altitude</span><span class="value"><span id="teleAlt">0.0</span><small>km</small></span></div>
+        <div class="tele-item"><span class="label">Velocity</span><span class="value"><span id="teleVel">0</span><small>km/h</small></span></div>
+        <div class="tele-item"><span class="label">Downrange</span><span class="value"><span id="teleDown">0.0</span><small>km</small></span></div>
+        <div class="tele-item"><span class="label">Throttle</span><span class="value"><span id="teleThr">0</span><small>%</small></span></div>
+      </div>
+      <div class="meter"><div class="meter-fill" id="altMeter"></div><span class="meter-label">ALT → 200 km</span></div>
+      <div class="meter"><div class="meter-fill vel" id="velMeter"></div><span class="meter-label">VEL → 27,000 km/h</span></div>
+      <div class="event-line"><span class="label">Event</span><span id="teleEvent" class="event-text">Awaiting launch</span></div>
+    </section>
+
+    <aside class="timeline" aria-label="Flight timeline">
+      <div class="panel-title">FLIGHT PROFILE</div>
+      <ol id="timelineList"></ol>
+    </aside>
+
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+
+    <div class="banner" id="banner"><span class="banner-kicker" id="bannerKicker"></span><span class="banner-text" id="bannerText"></span></div>
+
+    <div class="start-card" id="startCard">
+      <div class="start-kicker">Two-stage launch vehicle</div>
+      <h2>Launch Replay</h2>
+      <p>A stylized night launch: countdown, ignition, liftoff, max-Q, stage separation and orbital insertion.</p>
+      <button class="btn primary big" id="startBtn">&#9654;&nbsp; Launch</button>
+    </div>
+
+    <footer class="controls">
+      <button class="btn primary" id="launchBtn">&#9654;&nbsp; Launch</button>
+      <button class="btn" id="pauseBtn" disabled>&#10074;&#10074;&nbsp; Pause</button>
+      <div class="speed" role="group" aria-label="Playback speed">
+        <button class="spd active" data-speed="1">1x</button>
+        <button class="spd" data-speed="2">2x</button>
+        <button class="spd" data-speed="4">4x</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="soundToggle" /><span>Sound</span></label>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
